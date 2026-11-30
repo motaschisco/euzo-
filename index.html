@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>EUZOÉ</title>
+<meta name="theme-color" content="#1f6f5c">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="EUZOÉ">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#eef1ec;--sf:#fbfcfa;--tx:#17211c;--mu:#5f6e66;--ac:#1f6f5c;--go:#c4801f;--bd:#d5ddd6;--on:#fff;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e1411;--sf:#17201b;--tx:#e8efe9;--mu:#92a399;--ac:#4fc3a1;--go:#e6a94f;--bd:#26332c;--on:#06140f;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0e1411;--sf:#17201b;--tx:#e8efe9;--mu:#92a399;--ac:#4fc3a1;--go:#e6a94f;--bd:#26332c;--on:#06140f;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.5 "DM Sans",system-ui,sans-serif;padding-bottom:84px}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:10}
+main{max-width:560px;margin:0 auto;padding:16px}
+h1,h2,.big,#tm{font-family:"Bricolage Grotesque","DM Sans",system-ui,sans-serif}
+h1{font-size:30px;line-height:1.1;margin:8px 0 4px;font-weight:800}
+h2{font-size:20px;margin:22px 0 8px}
+.mu{color:var(--mu);margin:0 0 12px}
+.card{background:var(--sf);border:1px solid var(--bd);border-radius:18px;padding:16px;margin:12px 0}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:4px 0 8px}
+.chip{flex:none;border:1px solid var(--bd);background:var(--sf);color:var(--tx);padding:8px 14px;border-radius:99px;font:inherit;font-size:14px}
+.chip.on{background:var(--ac);color:var(--on);border-color:var(--ac)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.mc{text-align:left;background:var(--sf);border:1px solid var(--bd);border-radius:14px 14px 14px 4px;padding:14px;color:var(--tx);font:inherit;cursor:pointer}
+.mc b{display:block;font-family:"Bricolage Grotesque",sans-serif;font-size:17px;line-height:1.2}
+.mc span{color:var(--mu);font-size:13px;display:block;margin-top:6px}
+.row{display:flex;gap:12px;justify-content:space-between}
+.row>div{flex:1}
+small{color:var(--mu);display:block;margin-bottom:4px}
+.st{display:flex;align-items:center;justify-content:space-between;border:1px solid var(--bd);border-radius:12px;padding:4px}
+.st b{font-size:18px}
+.st button,.btn{border:0;background:var(--bd);color:var(--tx);font:inherit;font-weight:700;border-radius:9px;width:40px;height:40px;font-size:20px}
+.btn{width:auto;padding:0 18px;height:48px;font-size:16px;border-radius:14px}
+.btn.p{background:var(--ac);color:var(--on)}
+.big{font-size:54px;font-weight:800;line-height:1;margin-top:14px}
+.big span{font-size:18px;color:var(--mu);font-weight:600}
+.note{background:var(--bd);border-radius:10px;padding:8px 12px;font-size:14px}
+.ringw{position:relative;width:230px;height:230px;margin:6px auto}
+.ringw svg{width:100%;height:100%}
+.rb{fill:none;stroke:var(--bd);stroke-width:10}
+.rf{fill:none;stroke:var(--go);stroke-width:10;stroke-linecap:round;transition:stroke-dashoffset .25s linear}
+.ct{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:36px}
+#tm{font-size:52px;font-weight:800;line-height:1}
+#lb{font-size:14px;color:var(--mu);margin-top:6px}
+.tg{text-align:center;font-weight:700;font-size:20px;min-height:30px}
+.df{text-align:center;color:var(--mu);min-height:22px}
+.btns{display:flex;gap:10px;justify-content:center;margin:12px 0}
+input,select,textarea{width:100%;font:inherit;color:var(--tx);background:var(--bg);border:1px solid var(--bd);border-radius:12px;padding:10px 12px}
+input[type=range]{padding:0;accent-color:var(--ac)}
+ol{list-style:none;margin:0;padding:0}
+ol li{display:flex;justify-content:space-between;gap:10px;padding:10px 12px;border-radius:10px;border-left:4px solid var(--bd);margin:6px 0}
+ol li i{font-style:normal;color:var(--mu);white-space:nowrap}
+ol li.on{background:var(--bd);border-left-color:var(--go);font-weight:700}
+ol li.dn{opacity:.5}
+nav{position:fixed;left:0;right:0;bottom:0;background:var(--sf);border-top:1px solid var(--bd);display:flex;padding:6px 4px calc(6px + env(safe-area-inset-bottom,0px));z-index:5}
+nav button{flex:1;border:0;background:none;color:var(--mu);font:inherit;font-size:12px;padding:6px 0}
+nav button span{display:block;font-size:20px}
+nav button.on{color:var(--ac);font-weight:700}
+label{display:block;margin:10px 0 4px;font-size:14px;color:var(--mu)}
+.opt{display:block;width:100%;text-align:left;margin:6px 0;padding:12px;border:1px solid var(--bd);border-radius:12px;background:var(--sf);color:var(--tx);font:inherit}
+.opt.ok{background:var(--ac);color:var(--on)}
+.opt.no{opacity:.5;text-decoration:line-through}
+ul.fx{margin:6px 0 0;padding-left:20px}
+body{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='170' height='170' fill='none' stroke='%238fa398' stroke-opacity='.2' stroke-width='1.5' stroke-linecap='round'%3E%3Cellipse cx='30' cy='34' rx='7' ry='11' transform='rotate(35 30 34)'/%3E%3Cpath d='M26 27c6 4 4 10 10 14M112 108c-3 4 3 6 0 10M120 106c-3 4 3 6 0 10M44 120h22l-3 14H47z'/%3E%3Cellipse cx='124' cy='36' rx='6' ry='9' transform='rotate(-30 124 36)'/%3E%3C/svg%3E")}
+.ic{width:100%;height:100%;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;overflow:visible}
+#v{animation:fi .3s ease-out}@keyframes fi{from{opacity:0;transform:translateY(8px)}}
+.hero{position:relative;display:flex;align-items:center;justify-content:space-between;gap:12px;background:var(--sf);border:1px solid var(--bd);border-radius:30px 30px 30px 8px;padding:22px 20px 22px 24px;overflow:hidden;margin:4px 0 10px}
+.hero h1{font-size:36px;margin:0}
+.hero .cu{width:118px;height:118px;flex:none;color:var(--ac)}
+.th{position:absolute;top:10px;right:10px;width:36px;height:36px;border-radius:50%;border:1px solid var(--bd);background:var(--bg);color:var(--tx);font-size:16px}
+.stm path{stroke:var(--go);stroke-dasharray:14 40;animation:stm 3.2s ease-in-out infinite}
+.stm path:nth-child(2){animation-delay:.5s}.stm path:nth-child(3){animation-delay:1s}
+.run .stm path{animation-duration:1.5s}
+@keyframes stm{0%{stroke-dashoffset:40;opacity:0}30%{opacity:1}100%{stroke-dashoffset:-14;opacity:0}}
+@keyframes fl{50%{transform:translateY(-9px) rotate(10deg)}}
+@keyframes fill{0%,100%{transform:translateY(26px)}50%{transform:translateY(5px)}}
+.hf{animation:fill 7s ease-in-out infinite}
+.bean{position:absolute;width:26px;height:26px;color:var(--go);opacity:.55;animation:fl 5s ease-in-out infinite}
+.mc{transition:transform .15s}
+.mc:active,.btn:active,.chip:active{transform:scale(.95)}
+.mc .mi{width:36px;height:36px;color:var(--ac);margin-bottom:10px}
+.cupw{width:72px;height:72px;margin:0 auto;color:var(--ac)}
+nav button .ni{width:26px;height:26px;margin:0 auto 2px;font-size:0}
+.br{display:none;align-items:center;gap:10px;font:800 21px "Bricolage Grotesque",sans-serif;padding:4px 12px 20px;color:var(--tx)}
+.br i{width:36px;height:36px;color:var(--ac)}
+.grid{grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}
+@media (min-width:760px){body{padding-left:216px;padding-bottom:24px}main{max-width:1000px;padding:28px}nav{top:0;right:auto;width:216px;flex-direction:column;border-top:0;border-right:1px solid var(--bd);padding:24px 12px;gap:4px}nav button{display:flex;align-items:center;gap:12px;text-align:left;padding:12px 14px;border-radius:14px;font-size:15px}nav button.on{background:var(--bd)}nav button .ni{margin:0;flex:none}.br{display:flex}.pv{display:grid;grid-template-columns:1fr 1fr;column-gap:26px;align-items:start}.pv>*{grid-column:1}.pv>.tc{grid-column:2;grid-row:1/span 30;position:sticky;top:24px}.hero h1{font-size:46px}.hero .cu{width:160px;height:160px}.grid{grid-template-columns:repeat(auto-fill,minmax(200px,1fr))}.ringw{width:260px;height:260px}}
+@media (prefers-reduced-motion:reduce){.rf{transition:none}#v,.hf,.bean,.stm path{animation:none}}
+body{padding-left:0;padding-bottom:28px;transition:padding-left .28s}
+main{padding-top:64px}
+nav{visibility:hidden;top:0;bottom:0;left:0;right:auto;width:272px;max-width:84vw;flex-direction:column;border-top:0;border-right:1px solid var(--bd);padding:calc(18px + env(safe-area-inset-top,0px)) 12px 18px;gap:4px;transform:translateX(-102%);transition:transform .28s cubic-bezier(.3,.8,.3,1),visibility .28s;z-index:20;overflow-y:auto}
+body.op nav{transform:none;visibility:visible}
+nav button{flex:none;display:flex;align-items:center;gap:12px;text-align:left;padding:13px 14px;border-radius:14px;font-size:15px}
+nav button.on{background:var(--bd);color:var(--ac)}
+nav button .ni{margin:0;flex:none}
+.br{display:flex}
+.br .th2{margin-left:auto;width:34px;height:34px;padding:0;justify-content:center;border:1px solid var(--bd);border-radius:10px;background:none;color:var(--mu);font-size:18px}
+#mb{position:fixed;top:calc(env(safe-area-inset-top,0px) + 10px);left:12px;z-index:15;width:42px;height:42px;border-radius:14px;border:1px solid var(--bd);background:var(--sf);color:var(--tx);padding:9px}
+#sc{position:fixed;inset:0;background:rgba(0,0,0,.4);z-index:19;display:none}
+body.op #sc{display:block}
+@media (min-width:760px){body{padding-left:0}body.op{padding-left:272px}body.op #sc{display:none}}
+:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+.mc{position:relative}
+.hr{position:absolute;top:10px;right:12px;font-size:22px;color:var(--go);line-height:1;cursor:pointer;transition:transform .2s}
+.hr:active{transform:scale(1.5)}
+.tw{animation:rv 1.3s steps(26) .2s both}
+@keyframes rv{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
+.grid>*{animation:pop .45s cubic-bezier(.3,1.4,.5,1) both}
+.grid>:nth-child(2){animation-delay:.05s}.grid>:nth-child(3){animation-delay:.1s}.grid>:nth-child(4){animation-delay:.15s}.grid>:nth-child(n+5){animation-delay:.2s}
+@keyframes pop{from{opacity:0;transform:scale(.92) translateY(8px)}}
+.pl{animation:pl .6s}@keyframes pl{40%{transform:scale(1.05)}}
+.done .cupw{animation:bn .9s}@keyframes bn{30%{transform:translateY(-14px) rotate(-6deg)}60%{transform:translateY(0) rotate(4deg)}}
+.done .stm path{stroke:var(--ac)}
+.opt.ok{animation:pop .4s}.opt.no{animation:sh .35s}@keyframes sh{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.dots{display:flex;gap:6px;padding:10px 4px}.dots i{width:9px;height:9px;border-radius:50%;background:var(--go);animation:dt 1s infinite}.dots i:nth-child(2){animation-delay:.15s}.dots i:nth-child(3){animation-delay:.3s}@keyframes dt{40%{transform:translateY(-7px)}}
+#cl .card{animation:pop .35s both}
+#ts{position:fixed;left:50%;bottom:26px;translate:-50% 0;background:var(--tx);color:var(--bg);padding:10px 18px;border-radius:99px;z-index:30;font-size:14px;animation:tin 2.2s both}
+@keyframes tin{0%{opacity:0;translate:-50% 14px}10%,85%{opacity:1;translate:-50% 0}100%{opacity:0}}
+.sy{margin-top:auto;padding:12px;font-size:12px;color:var(--mu);border-top:1px solid var(--bd)}
+.pb{height:8px;background:var(--bd);border-radius:99px;overflow:hidden}.pb i{display:block;height:100%;background:var(--ac);border-radius:99px;transition:width .6s}
+@media (prefers-reduced-motion:reduce){.grid>*,.tw,.pl,.done .cupw,.dots i,.opt,#cl .card{animation:none}}
+.br{letter-spacing:.14em}
+.hu{stroke-dasharray:700;transform-box:view-box;transform-origin:50% 50%;animation:dw 1.8s ease-out both,brt 6s 1.8s ease-in-out infinite}
+@keyframes dw{from{stroke-dashoffset:700}to{stroke-dashoffset:0}}
+@keyframes brt{50%{transform:scale(1.04)}}
+.rot{animation:rot 30s linear infinite}@keyframes rot{to{transform:rotate(360deg)}}
+.bd{text-align:center;padding:14px 8px;border:1px solid var(--bd);border-radius:16px;opacity:.45;filter:grayscale(1);background:var(--sf)}
+.bd.on{opacity:1;filter:none;border-color:var(--go)}
+.bd b{display:block;font-size:14px}.bd span{font-size:12px;color:var(--mu);display:block}
+.bi{width:46px;height:46px;margin:0 auto 6px;color:var(--go)}
+.bd.on .bi{animation:fl 4s ease-in-out infinite}
+.lvl{display:flex;align-items:center;gap:16px}
+.lvl .sl{width:84px;height:84px;flex:none;color:var(--go)}
+@media (prefers-reduced-motion:reduce){.hu,.rot,.bd.on .bi{animation:none}}
+.mw{position:relative}.mw .mc{width:100%;height:100%}button.hr{background:none;border:0;padding:6px;font-family:inherit}.mw .hr{top:8px;right:8px}
+details.card summary{cursor:pointer;list-style:none}details.card summary::-webkit-details-marker{display:none}details.card[open]{border-color:var(--go)}details.card p{margin:10px 0 0}
+</style></head><body>
+<main id="v"></main>
+<button id="mb" onclick="NAVT()" aria-label="Abrir menú"><svg class="ic" viewBox="0 0 64 64"><path d="M10 20h44M10 32h44M10 44h44"/></svg></button><div id="sc" onclick="NAVT()"></div>
+<nav id="nv"></nav>
+<script>
+try{const t=localStorage.getItem('bt');if(t)document.documentElement.dataset.theme=t}catch(e){}
+const M=[
+{id:'v60',n:'Hario V60',c:'Filtro',r:16,g:'media-fina',t:'92–94 °C',s:[["Bloom: vierte y deja reposar",40,.17],["Vertido en espiral",30,.5],["Segundo vertido",30,.8],["Vertido final",30,1],["Drenaje total",50,null]]},
+{id:'chem',n:'Chemex',c:'Filtro',r:15,g:'media-gruesa',t:'93–95 °C',s:[["Bloom",45,.15],["Primer vertido",45,.5],["Segundo vertido",45,.8],["Vertido final",45,1],["Drenaje",60,null]]},
+{id:'kal',n:'Kalita Wave',c:'Filtro',r:16,g:'media',t:'92–94 °C',s:[["Bloom",30,.15],["Vertido central",40,.5],["Vertido en espiral",40,.8],["Vertido final",40,1],["Drenaje",30,null]]},
+{id:'ori',n:'Origami',c:'Filtro',r:16,g:'media',t:'92–94 °C',s:[["Bloom",30,.15],["Primer vertido",35,.55],["Vertido final",35,1],["Drenaje",45,null]]},
+{id:'mel',n:'Melitta',c:'Filtro',r:16,g:'media',t:'91–93 °C',s:[["Bloom",30,.15],["Primer vertido",60,.6],["Vertido final",60,1],["Drenaje",90,null]]},
+{id:'ice',n:'V60 helado (japonés)',c:'Filtro',r:10,g:'media-fina',t:'92–94 °C',k:'Pon hielo en la jarra: aprox. 60 % del peso del agua caliente.',s:[["Bloom",30,.2],["Primer vertido",40,.6],["Vertido final",40,1],["Drenaje sobre el hielo",40,null]]},
+{id:'cle',n:'Clever Dripper',c:'Inmersión',r:16,g:'media',t:'93–95 °C',s:[["Vierte toda el agua",20,1],["Infusión",150,null],["Coloca sobre la taza y drena",40,null]]},
+{id:'fp',n:'Prensa francesa',c:'Inmersión',r:15,g:'gruesa',t:'93–95 °C',s:[["Vierte toda el agua",20,1],["Infusión sin presionar",180,null],["Rompe la costra y quita espuma",10,null],["Reposa y presiona suave",30,null]]},
+{id:'siph',n:'Sifón',c:'Inmersión',r:15,g:'media',t:'90–92 °C',s:[["Agua arriba: agrega el café",15,1],["Remueve",10,null],["Infusión",60,null],["Retira el fuego y remueve",10,null],["Drenaje abajo",60,null]]},
+{id:'ap',n:'Aeropress',c:'Presión',r:15,g:'media-fina',t:'88–92 °C',s:[["Vierte el agua",20,1],["Remueve 3 veces",10,null],["Coloca el émbolo y espera",60,null],["Presiona lento",30,null]]},
+{id:'api',n:'Aeropress invertido',c:'Presión',r:13,g:'media',t:'90–92 °C',s:[["Vierte el agua",20,1],["Remueve",10,null],["Infusión",110,null],["Voltea y presiona",40,null]]},
+{id:'esp',n:'Espresso',c:'Presión',r:2,g:'fina',t:'92–94 °C',k:'Aquí el ratio es café : salida en taza. Meta típica 25–30 s.',s:[["Pre-infusión",8,null],["Extracción",22,null]]},
+{id:'moka',n:'Moka',c:'Tradicional',r:10,g:'media-fina',t:'agua caliente',k:'Llena la base solo hasta la válvula y no compactes el café.',s:[["Base con agua caliente hasta la válvula",30,1],["Café sin apretar y cierra",30,null],["Fuego bajo",150,null],["Retira al oír el burbujeo",30,null],["Enfría la base con un paño",30,null]]},
+{id:'tur',n:'Turco / cezve',c:'Tradicional',r:10,g:'extrafina',t:'agua fría',s:[["Mezcla café y agua fría",20,1],["Calienta a fuego bajo",120,null],["Retira cuando suba la espuma",15,null],["Reposa",45,null]]},
+{id:'phin',n:'Phin vietnamita',c:'Tradicional',r:12,g:'media',t:'95 °C',s:[["Bloom con un poco de agua",30,.2],["Vierte el resto y tapa",15,1],["Goteo lento",255,null]]},
+{id:'cb',n:'Cold brew',c:'Frío',r:8,g:'gruesa',t:'ambiente / nevera',k:'Concentrado: diluye 1:1 con agua o leche al servir.',s:[["Mezcla café y agua",60,1],["Nevera 12–16 h",43200,null],["Filtra",300,null]]},
+{id:'cd',n:'Cold drip',c:'Frío',r:12,g:'media-gruesa',t:'agua con hielo',k:'Ajusta la torre a 1 gota cada 1–2 segundos.',s:[["Llena la torre con agua y hielo",60,1],["Ajusta el goteo",120,null],["Goteo",14400,null]]}
+];
+const CATS=['Todos','Favoritos','Filtro','Inmersión','Presión','Tradicional','Frío'];
+const DG=[
+["Amargo o seco","Sobreextraído.",["Muele más grueso","Baja la temperatura 2–3 °C","Reduce el tiempo de contacto"]],
+["Ácido o agrio","Subextraído.",["Muele más fino","Sube la temperatura","Vierte más lento o alarga el tiempo"]],
+["Aguado o débil","Poco café para el agua.",["Usa un ratio más corto (más café)","Muele más fino","Revisa que el peso sea exacto"]],
+["Muy fuerte o pesado","Mucho café para el agua.",["Usa un ratio más largo","Agrega agua caliente al final (bypass)"]],
+["Plano, sin dulzor","Café viejo o agua fría.",["Usa café tostado hace menos de 30 días","Sube 1–2 °C","Prueba otra agua con minerales"]],
+["Astringente (seca la boca)","Canalización o molienda desigual.",["Vierte con suavidad","Usa un molino de buena calidad","Remueve o agita el lecho tras el bloom"]],
+["Salado o vacío","Subextracción fuerte.",["Muele bastante más fino","Alarga la infusión","Sube la temperatura"]]
+];
+const GL=[["Bloom","Primer vertido corto que libera el CO₂ del café recién tostado."],["Ratio","Relación entre café y agua. 1:16 son 16 g de agua por cada 1 g de café."],["Extracción","Porcentaje del café que se disuelve en la taza. Lo ideal ronda 18–22 %."],["TDS","Sólidos disueltos totales: mide qué tan concentrada está la bebida."],["Canalización","Agua que abre caminos en el lecho y extrae de forma desigual."],["Molienda","Tamaño de partícula. Más fina extrae más; más gruesa extrae menos."],["Crema","Espuma dorada del espresso formada por gas y aceites emulsionados."],["Cupping","Cata estandarizada para evaluar aroma, sabor, acidez y cuerpo."],["Lavado y natural","Procesos de beneficio. El lavado da claridad; el natural da dulzor y fruta."],["Cuerpo","Sensación de peso y textura del café en la boca."],["Postgusto","Sabor que permanece después de tragar."],["Bypass","Agua caliente que se añade al café ya preparado para diluirlo."]];
+const QZ0=[["¿Qué pasa si muelo más fino?",["Extrae menos","Extrae más","No cambia","Sale más frío"],1],["Un café ácido y agrio suele estar…",["Subextraído","Sobreextraído","Demasiado largo","Muy caliente"],0],["¿Qué ratio es 20 g de café con 300 g de agua?",["1:12","1:15","1:18","1:20"],1],["¿Para qué sirve el bloom?",["Enfriar el café","Liberar el CO₂","Cambiar el color","Limpiar el filtro"],1],["¿Qué molienda pide la prensa francesa?",["Extrafina","Fina","Media","Gruesa"],3],["¿Qué ratio suele usar un espresso?",["1:2","1:8","1:15","1:20"],0],["El café lavado suele destacar por su…",["Claridad","Fermento","Cuerpo pesado","Amargor"],0],["Si el café sale amargo, conviene…",["Moler más fino","Moler más grueso","Usar menos agua","Subir la temperatura"],1]];
+const $=s=>document.querySelector(s);
+const P={cup:'<path d="M12 22h34v14a14 14 0 0 1-14 14h-6a14 14 0 0 1-14-14z"/><path d="M46 26h4a6 6 0 0 1 0 12h-5M8 56h44"/>',drip:'<path d="M12 14h40L40 38H24zM26 38v6h12v-6M20 54h24M32 46v2"/>',press:'<path d="M20 16h24v36H20zM16 16h32M32 6v10M27 6h10M44 26h5a4 4 0 0 1 0 12h-5M20 34h24"/>',esp:'<path d="M14 30h26v8a10 10 0 0 1-10 10h-6a10 10 0 0 1-10-10zM40 32h3a4 4 0 0 1 0 8h-3M10 54h34M22 12v10M28 8v14M34 12v10"/>',moka:'<path d="M22 10h20l-4 12H26zM26 22l-6 26h24l-6-26M20 48h24v6H20zM42 12h8v10h-6"/>',glass:'<path d="M18 14h28l-4 40H22zM21 26h22M38 6l-5 24"/><path d="M25 32h8v8h-8zM34 40h7v7h-7z"/>',bean:'<ellipse cx="32" cy="32" rx="14" ry="23" transform="rotate(35 32 32)"/><path d="M21 17c13 8 8 20 21 30"/>',book:'<path d="M16 8h28v48H16zM22 8v48M29 20h10M29 28h10"/>',spark:'<path d="M32 8l5 17 17 5-17 5-5 17-5-17-17-5 17-5z"/>',cap:'<path d="M8 26l24-12 24 12-24 12zM18 32v12c8 6 20 6 28 0V32"/>'};
+const CI={'Filtro':P.drip,'Inmersión':P.press,'Presión':P.esp,'Tradicional':P.moka,'Frío':P.glass};
+const NI={m:P.moka,p:P.drip,d:P.bean,b:P.book,c:P.spark,a:P.cap};
+const ic=p=>`<svg class="ic" viewBox="0 0 64 64">${p}</svg>`;
+const cupS=(id,cl)=>`<svg class="ic" viewBox="0 0 64 64"><defs><clipPath id="cc${id}"><path d="M12 22h34v14a14 14 0 0 1-14 14h-6a14 14 0 0 1-14-14z"/></clipPath></defs><rect id="cf${id}" class="${cl}" x="10" y="22" width="40" height="28" fill="var(--go)" stroke="none" style="transform:translateY(28px);transition:transform .4s" clip-path="url(#cc${id})"/>${P.cup}<g class="stm"><path d="M22 8c-3 4 3 6 0 10"/><path d="M30 5c-3 4 3 6 0 10"/><path d="M38 8c-3 4 3 6 0 10"/></g></svg>`;
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const p2=n=>String(n).padStart(2,'0');
+const fmt=s=>{s=Math.max(0,Math.ceil(s));const h=Math.floor(s/3600),m=Math.floor(s%3600/60),x=s%60;return(h?h+':'+p2(m)+':':m+':')+p2(x)};
+let tab='c',cat='Todos',cur=M[0],dose=18,ratio=cur.r,run=false,t0=0,acc=0,iv=null,last=-1,wl=null,ac=null,qi=0,qs=0,qa=null,mem=[];
+const tot=()=>cur.s.reduce((a,s)=>a+s[1],0);
+let snd=true;const GR={'extrafina':'~200 µm','fina':'~300 µm','media-fina':'~500 µm','media':'~700 µm','media-gruesa':'~900 µm','gruesa':'~1100 µm'};
+const FL=['Chocolate','Caramelo','Frutos rojos','Cítrico','Floral','Nuez','Miel','Vainilla','Especias','Tropical','Vino','Panela'];
+const TP=["Pesa siempre el café: una cuchara cambia hasta 30 % la dosis.","El café tiene su mejor sabor entre 7 y 30 días después del tueste.","Cambia una sola variable por preparación para saber qué mejoró.","Enjuaga el filtro de papel: quita el sabor a papel y precalienta.","Muele justo antes de preparar: el café molido pierde aroma en minutos.","El agua es el 98 % de tu taza: usa agua filtrada y de buen sabor."];
+function CUP(n){const v=cur.id==='esp'?40:(cur.id==='tur'||cur.id==='moka')?70:250;dose=Math.max(1,Math.round(v*n/ratio));render()}
+function SND(){snd=!snd;render()}
+function addF(f){const t=$('#bn');t.value+=(t.value?', ':'')+f}
+function rep(i){const e=L()[i],m=M.find(x=>x.n===e.m);if(m){cur=m;dose=+e.c||dose;ratio=Math.round(e.w/e.c*10)/10||m.r;reset();go('p')}}
+function TH(){const r=document.documentElement;r.dataset.theme=(r.dataset.theme==='dark'||(!r.dataset.theme&&matchMedia('(prefers-color-scheme:dark)').matches))?'light':'dark';try{localStorage.setItem('bt',r.dataset.theme)}catch(e){}}
+const W=()=>dose*ratio;
+function ld(){try{return JSON.parse(localStorage.getItem('bl')||'[]')}catch(e){return mem}}
+function sv(a){mem=a;try{localStorage.setItem('bl',JSON.stringify(a))}catch(e){}}
+let db=null,uid=null,priv=[],pub=[],names={},ch=[],busy=false,smp=null;
+const SYS="Eres Barista IA, el asistente de EUZOÉ, una comunidad de café (eu zoé significa buena vida en griego). Solo respondes sobre café y todo lo que lo rodea: barismo, métodos, molienda, extracción y química, ciencia, genética y variedades, biología de la planta, procesos, tueste, agua, equipo, catas, historia, sostenibilidad y propósito social del café, recetas y cafeterías. Si preguntan otra cosa, di amablemente que solo hablas de café y propón un tema de café. Responde en español con calidez, en máximo 180 palabras, en párrafos cortos, sin markdown. Explica la ciencia de forma sencilla y con ejemplos. Si no estás seguro de un dato, dilo; no inventes cifras ni fuentes.";
+const L=()=>db?priv:ld();
+function rb(){const t=document.activeElement&&document.activeElement.tagName;if(/INPUT|TEXTAREA|SELECT/.test(t))return;if(tab==='b'&&['bo','bg','bn'].some(i=>$('#'+i)&&$('#'+i).value))return;if('buc'.includes(tab))render()}
+async function INIT(){try{const u=await claude.use('user'),d=await claude.use('db');if(!u||!d)return;const id=await u.id();if(!id)return;db=d;uid=id;try{const m=await u.me();myName=(m&&m.name||'').split(' ')[0];if(tab==='c'&&!ch.length)render()}catch(e){}const col='data/users/'+uid;
+ const old=ld();if(old.length)Promise.all(old.map((e,k)=>{e.t=e.t||Date.now()-k;return db.collection(col).doc(String(e.t)).set(e)})).then(()=>sv([])).catch(()=>{});
+ db.doc(col+'/profile').onSnapshot(s=>{if(s.exists){ST=Object.assign({sc:{},fav:[],hist:[]},s.data());rb2()}else if(ST.hist.length||ST.fav.length||Object.keys(ST.sc).length)stSave()},()=>{});
+ db.collection(col).onSnapshot(s=>{priv=s.docs.map(x=>x.data()).filter(e=>e&&e.t&&e.m).sort((a,b)=>b.t-a.t);rb()},()=>{});
+ db.collection('shared').onSnapshot(async s=>{const l=[];s.docs.forEach(x=>(x.data().e||[]).forEach(e=>l.push(e)));l.sort((a,b)=>b.t-a.t);pub=l.slice(0,40);const ids=[...new Set(pub.map(e=>e.u))];try{const p=await u.profiles(ids);ids.forEach(i=>{names[i]=(p[i]&&p[i].name)||'Alguien'})}catch(e){}rb()},()=>{});
+}catch(e){}}
+async function unshare(t){try{const r=db.doc('shared/'+uid),s=await r.get();if(!s.exists)return;const a=s.data().e||[],o=a.filter(x=>x.t!==t);if(o.length!==a.length)await r.set({e:o})}catch(x){}}
+async function share(e){try{const r=db.doc('shared/'+uid),s=await r.get(),o=s.exists?(s.data().e||[]):[];o.unshift({...e,u:uid});await r.set({e:o.slice(0,30)})}catch(x){}}
+function COM(){if(!db)return'';return'<h2>Comunidad</h2>'+(pub.length?pub.map(e=>`<div class="card"><b>${esc(names[e.u]||'Alguien')}</b> · ${esc(e.m)} · ${esc(e.sp)}/10<div class="mu">${esc(e.c)} g / ${esc(e.w)} g${e.o?' · '+esc(e.o):''}</div>${e.n?`<div>${esc(e.n)}</div>`:''}</div>`).join(''):'<p class="mu">Nadie ha compartido aún. Marca “Compartir” al guardar.</p>')}
+function beep(){if(!snd)return;try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();ac.resume&&ac.resume();const o=ac.createOscillator(),g=ac.createGain();o.frequency.value=880;g.gain.value=.15;o.connect(g);g.connect(ac.destination);o.start();o.stop(ac.currentTime+.25)}catch(e){}try{navigator.vibrate&&navigator.vibrate(200)}catch(e){}}
+function reset(){run=false;acc=0;last=-1;clearInterval(iv);try{wl&&wl.release()}catch(e){}wl=null}
+function pick(id){cur=M.find(m=>m.id===id);ratio=cur.r;dose=cur.id==='esp'?18:cur.id==='cb'?100:cur.id==='cd'?60:cur.id==='moka'?15:cur.id==='tur'?10:18;reset();go('p')}
+function D(d){dose=Math.max(1,dose+d);render()}
+function R(d){ratio=Math.max(1,Math.round((ratio+d*(ratio<=4?.5:1))*10)/10);render()}
+function toggle(){if(!run&&acc>=tot()){acc=0;last=-1}if(run){acc+=(Date.now()-t0)/1000;run=false;clearInterval(iv)}else{t0=Date.now();run=true;iv=setInterval(tick,200);try{navigator.wakeLock&&navigator.wakeLock.request('screen').then(l=>wl=l).catch(()=>{})}catch(e){}beep()}tick()}
+function rst(){reset();render()}
+function tick(){
+ const el=$('#tm');if(!el)return;
+ const e=acc+(run?(Date.now()-t0)/1000:0),S=cur.s,T=tot();
+ let i=0,c=0;for(;i<S.length;i++){if(e<c+S[i][1])break;c+=S[i][1]}
+ const fin=i>=S.length;
+ if(fin&&run){run=false;acc=T;clearInterval(iv);try{wl&&wl.release()}catch(e){}wl=null;beep();ST.br=(ST.br||0)+1;stSave();toast('+5 XP · Preparación completada')}
+ if(i!==last&&last>=0&&!fin){beep();const rw=$('.ringw');if(rw){rw.classList.remove('pl');void rw.offsetWidth;rw.classList.add('pl')}}
+ last=i;
+ let fr=null;for(let j=Math.min(i,S.length-1);j>=0;j--){if(S[j][2]!=null){fr=S[j][2];break}}
+ const w=W(),tg=fr==null?null:w*fr;
+ const sd=fin?0:S[i][1]-(e-c);
+ el.textContent=fin?'0:00':fmt(sd);
+ $('#lb').textContent=fin?'¡Listo! Disfruta tu café':(e===0&&!run?'Listo para empezar':S[i][0]);
+ $('#rg').style.strokeDashoffset=565.5*(fin?0:(e===0?1:1-(e-c)/S[i][1]));
+ const cs=!fin&&S[i][2]!=null;
+ let pf=0;for(let j=0;j<i;j++)if(S[j][2]!=null)pf=S[j][2];
+ const lv=fin?1:cs?pf+(S[i][2]-pf)*((e-c)/S[i][1]):pf;const cf=$('#cft');if(cf)cf.style.transform='translateY('+28*(1-lv)+'px)';const tc=$('.tc');if(tc){tc.classList.toggle('run',run);tc.classList.toggle('done',fin)}
+ $('#tg').textContent=fin||tg==null?'':(cs?'Vierte hasta '+Math.round(tg)+' g':'Espera · meta '+Math.round(tg)+' g');
+ const v=parseFloat(($('#sw')||{}).value);
+ $('#df').textContent=(!isNaN(v)&&tg!=null)?(Math.abs(tg-v)<1?'¡Peso perfecto!':tg>v?'Faltan '+Math.round(tg-v)+' g':'Te pasaste '+Math.round(v-tg)+' g'):'';
+ const ol=$('ol'),sk=i+(fin?'f':'');if(ol&&ol.dataset.k!==sk){ol.dataset.k=sk;S.forEach((s,k)=>{const li=$('#s'+k);if(li)li.className=fin||k<i?'dn':k===i?'on':''})}
+ $('#go').textContent=run?'Pausar':(e>0&&!fin?'Continuar':'Iniciar');
+}
+function vM(){
+ const L=M.filter(m=>cat==='Todos'||(cat==='Favoritos'?ST.fav.includes(m.id):m.c===cat));
+ return`<div class="hero"><div><h1>EUZOÉ</h1><p class="mu" style="margin:6px 0 0"><i>εὖ ζωή</i> · la buena vida, taza a taza.</p></div><div class="cu">${cupS('h','hf')}</div><span class="bean" style="left:46%;top:14px">${ic(P.bean)}</span><span class="bean" style="left:34%;bottom:12px;width:18px;height:18px;animation-delay:1.6s">${ic(P.bean)}</span><button class="th" onclick="TH()" aria-label="Cambiar tema">◐</button></div><div class="note">${TP[new Date().getDate()%TP.length]}</div>
+ <div class="chips">${CATS.map(c=>`<button class="chip ${c===cat?'on':''}" onclick="cat='${c}';render()">${c}</button>`).join('')}</div>
+ ${L.length?'':'<p class="mu">Aún no tienes favoritos. Toca ♡ en un método.</p>'}<div class="grid">${L.map(m=>`<div class="mw"><button class="mc" onclick="pick('${m.id}')"><div class="mi">${ic(CI[m.c])}</div><b>${m.n}</b><span>${m.c} · 1:${m.r}</span><span>${m.g}</span></button><button class="hr" aria-label="Favorito" aria-pressed="${ST.fav.includes(m.id)}" onclick="FAV('${m.id}')">${ST.fav.includes(m.id)?'♥':'♡'}</button></div>`).join('')}</div>`}
+function vP(){
+ const S=cur.s,w=W();
+ return`<h1>${cur.n} <button class="hr" style="position:static;font-size:26px;vertical-align:middle" aria-label="Favorito" aria-pressed="${ST.fav.includes(cur.id)}" onclick="FAV('${cur.id}')">${ST.fav.includes(cur.id)?'♥':'♡'}</button></h1><p class="mu">Molienda ${cur.g} (${GR[cur.g]}) · ${cur.t}</p>${cur.k?`<p class="note">${cur.k}</p>`:''}
+ <div class="card"><div class="row"><div><small>Café</small><div class="st"><button onclick="D(-1)" aria-label="Menos café">−</button><b>${dose} g</b><button onclick="D(1)" aria-label="Más café">+</button></div></div>
+ <div><small>Ratio</small><div class="st"><button onclick="R(-1)" aria-label="Menos agua">−</button><b>1:${ratio}</b><button onclick="R(1)" aria-label="Más agua">+</button></div></div></div>
+ <div class="chips">${[1,2,3,4].map(n=>`<button class="chip" onclick="CUP(${n})">${n} ${n>1?'tazas':'taza'}</button>`).join('')}</div><div class="big">${Math.round(w)} <span>g ${cur.id==='esp'?'de salida':'de agua'}</span></div></div>
+ <div class="card tc"><div class="cupw">${cupS('t','')}</div><div class="ringw"><svg viewBox="0 0 200 200"><circle class="rb" cx="100" cy="100" r="90"/><circle id="rg" class="rf" cx="100" cy="100" r="90" stroke-dasharray="565.5" stroke-dashoffset="565.5" transform="rotate(-90 100 100)"/></svg>
+ <div class="ct"><div id="tm">${fmt(S[0][1])}</div><div id="lb"></div></div></div>
+ <div id="tg" class="tg"></div><div id="df" class="df"></div>
+ <div class="btns"><button id="go" class="btn p" onclick="toggle()">Iniciar</button><button class="btn" onclick="rst()">Reiniciar</button><button class="btn" onclick="SND()" aria-label="Sonido">${snd?'🔔':'🔕'}</button></div>
+ <label for="sw">Peso en tu báscula (g), opcional</label><input id="sw" type="number" inputmode="decimal" placeholder="Ej. 120" oninput="tick()"></div>
+ <h2>Pasos</h2><ol>${S.map((s,k)=>`<li id="s${k}"><span>${s[0]}</span><i>${fmt(s[1])}${s[2]!=null?' · '+Math.round(w*s[2])+' g':''}</i></li>`).join('')}</ol>
+ <p class="mu">Tiempo total: ${fmt(tot())}</p>`}
+function vD(){return`<h1>Diagnóstico de sabor</h1><p class="mu">Toca lo que sientes en la taza y ajusta.</p>`+DG.map((d,i)=>`<div class="card"><b>${d[0]}</b><div class="mu">${d[1]}</div><ul class="fx">${d[2].map(x=>`<li>${x}</li>`).join('')}</ul></div>`).join('')}
+function sl(id,l){return`<label for="${id}">${l}: <b id="${id}v">5</b></label><input id="${id}" type="range" min="1" max="10" value="5" oninput="$('#${id}v').textContent=this.value">`}
+function vB(){
+ const a=L();
+ return`<h1>Bitácora</h1><p class="mu">${db?'Sincronizada en tu cuenta de Claude.':'Solo en este dispositivo. Abre la app en claude.ai e inicia sesión para sincronizar.'}</p>
+ <div class="card"><label for="bm">Método</label><select id="bm">${M.map(m=>`<option ${m.id===cur.id?'selected':''}>${m.n}</option>`).join('')}</select>
+ <div class="row"><div><label for="bc">Café (g)</label><input id="bc" type="number" inputmode="decimal" value="${dose}"></div><div><label for="bw">Agua (g)</label><input id="bw" type="number" inputmode="decimal" value="${Math.round(W())}"></div></div>
+ <label for="bo">Origen y tueste</label><input id="bo" placeholder="Ej. Huila, tueste medio">
+ <label for="bg">Molino y ajuste</label><input id="bg" placeholder="Ej. 24 clics">
+ ${sl('sp','Puntaje total')}${sl('sa','Aroma')}${sl('sc2','Acidez')}${sl('sb','Cuerpo')}${sl('sd','Dulzor')}${sl('sf','Postgusto')}
+ <label>Sabores que notas</label><div class="chips" style="flex-wrap:wrap">${FL.map(f=>`<button class="chip" onclick="addF('${f}')">${f}</button>`).join('')}</div><label for="bn">Notas y qué cambiarías</label><textarea id="bn" rows="3"></textarea>
+ ${db?'<label style="display:flex;gap:8px;align-items:center"><input id="sh" type="checkbox" style="width:auto"> Compartir con la comunidad</label>':''}<div class="btns"><button class="btn p" onclick="save()">Guardar preparación</button></div></div>
+ <h2>Historial${a.length?' · promedio '+(a.reduce((s,e)=>s+(+e.sp||0),0)/a.length).toFixed(1)+'/10':''}</h2>${a.length?a.map((e,i)=>`<div class="card"><b>${esc(e.m)}</b> · ${esc(e.sp)}/10<div class="mu">${esc(e.d)} · ${esc(e.c)} g / ${esc(e.w)} g${e.o?' · '+esc(e.o):''}${e.g?' · '+esc(e.g):''}</div><div class="mu">Aroma ${esc(e.sa)} · Acidez ${esc(e.s2)} · Cuerpo ${esc(e.sb)} · Dulzor ${esc(e.sd)} · Postgusto ${esc(e.sf)}</div>${e.n?`<div>${esc(e.n)}</div>`:''}<div class="btns" style="justify-content:flex-start"><button class="btn" style="height:38px" onclick="rep(${i})">Repetir</button><button class="btn" style="height:38px" onclick="del(${i})">Borrar</button></div></div>`).join(''):'<div class="mu" style="text-align:center"><div class="cupw" style="opacity:.6">'+ic(P.bean)+'</div>Aún no hay preparaciones. Guarda la primera arriba.</div>'}${COM()}`}
+function save(){const g=i=>$('#'+i).value;const e={t:Date.now(),d:new Date().toLocaleDateString('es'),m:g('bm'),c:g('bc'),w:g('bw'),o:g('bo'),g:g('bg'),sp:g('sp'),sa:g('sa'),s2:g('sc2'),sb:g('sb'),sd:g('sd'),sf:g('sf'),n:g('bn')};if(!(+e.c>0)||!(+e.w>0)){toast('Revisa café y agua (g)');return}const sh=$('#sh')&&$('#sh').checked;const fb=()=>{const a=ld();a.unshift(e);sv(a);render()};if(db){db.collection('data/users/'+uid).doc(String(e.t)).set(e).catch(fb);if(sh)share(e);toast(sh?'Guardado y compartido':'Guardado en tu bitácora');render()}else{fb();toast('Guardado en este dispositivo')}}
+function del(i){if(db){const e=priv[i];if(e){db.collection('data/users/'+uid).doc(String(e.t)).delete().catch(()=>{});unshare(e.t)}}else{const a=ld();a.splice(i,1);sv(a);render()}}
+function ans(k){if(qa!==null)return;qa=k;if(k===QZ[qi][2])qs++;render()}
+function qrs(){openQ(sec)}
+const NV=[['c','✨','Barista IA'],['m','☰','Métodos'],['p','⏱','Preparar'],['d','🔍','Sabor'],['e','📚','Enciclopedia'],['b','📓','Bitácora'],['u','★','Mi camino'],['a','🎓','Aprender']];
+function render(){
+ $('#v').className=tab==='p'?'pv':'';
+ $('#v').innerHTML=({m:vM,p:vP,d:vD,b:vB,c:vC,u:vU,e:vE,a:vA})[tab]();
+ $('#nv').innerHTML=`<div class="br"><i>${cupS('b','')}</i>EUZOÉ<button class="th2" onclick="NAVT()" aria-label="Ocultar menú">‹</button></div>`+NV.map(n=>`<button class="${n[0]===tab?'on':''}" aria-current="${n[0]===tab?'page':'false'}" onclick="go('${n[0]}')"><span class="ni">${ic(NI[n[0]])}</span>${n[2]}</button>`).join('')+`<div class="sy">${db?'☁ Tus datos se guardan en tu cuenta de Claude y se ven en todos tus dispositivos.':'⌂ Tus datos quedan solo en este dispositivo. Abre la app en claude.ai e inicia sesión para sincronizar.'}</div>`;
+ if(tab==='p')tick();
+}
+let myName='',sec=null,QZ=[];
+const leaf='<path d="M10 54C10 28 24 12 54 10c0 28-14 44-40 44zM10 54l26-26"/>';
+const QI={'Métodos':P.drip,'Historia':P.book,'Genética':P.bean,'Extracción':P.esp,'Biología':leaf,'Ciencia':P.spark};
+const QS={'Métodos':QZ0,
+'Historia':[["¿Dónde es nativo el café arábica?",["Etiopía","Brasil","Colombia","Vietnam"],0,"Sus bosques de altura en Etiopía son su origen."],["¿Dónde se cultivó y comerció primero a gran escala?",["Yemen","Java","Costa Rica","Kenia"],0,"Desde el siglo XV, en Yemen, con el puerto de Moca."],["¿Qué país produce más café hoy?",["Vietnam","Colombia","Brasil","Etiopía"],2,"Brasil aporta cerca de un tercio del café mundial."],["¿Cómo se llamaban las primeras cafeterías del mundo árabe?",["Qahveh khaneh","Bistró","Trattoria","Pub"],0,"Eran centros sociales y culturales desde el siglo XVI."]],
+'Genética':[["¿Cuántos juegos de cromosomas tiene el arábica?",["2 (diploide)","4 (tetraploide)","6","1"],1,"Es tetraploide, con 44 cromosomas."],["¿Qué cruce natural originó al arábica?",["Canephora × Eugenioides","Liberica × Robusta","Geisha × Bourbon","Typica × Caturra"],0,"Dos especies se hibridaron hace miles de años."],["Caturra es una mutación de…",["Bourbon","Geisha","Liberica","Robusta"],0,"Surgió en Brasil como mutación enana de Bourbon."],["El Híbrido de Timor es un cruce de arábica con…",["Robusta","Liberica","Eugenioides","Stenophylla"],0,"Aporta resistencia a la roya a muchas variedades."]],
+'Extracción':[["¿Qué extracción suele considerarse ideal?",["8–12 %","18–22 %","30–35 %","40 %"],1,"Ese rango da equilibrio entre dulzor, acidez y amargor."],["¿Qué sale primero al extraer?",["Ácidos y frutales","Amargos","Astringentes","Aceites pesados"],0,"Los amargos y astringentes llegan al final."],["¿Qué mide el TDS?",["Temperatura","Sólidos disueltos","Tiempo","Acidez"],1,"Es la concentración de sólidos disueltos en la bebida."],["Con agua muy fría el café queda…",["Subextraído","Sobreextraído","Igual","Sin cafeína"],0,"Hay menos energía: sabe ácido y plano."]],
+'Biología':[["¿Qué es la cereza del café?",["El fruto","La flor","La hoja","La raíz"],0,"Suele guardar dos semillas: los granos."],["¿Para qué produce cafeína la planta?",["Defenderse de insectos","Atraer abejas","Crecer más","Dar sombra"],0,"Actúa como defensa natural."],["¿Dónde crece mejor el arábica de especialidad?",["Nivel del mar","1.200–2.000 m","Sobre 3.000 m","Da igual"],1,"La altura ralentiza la maduración y concentra azúcares."],["¿Qué enfermedad ataca más al cafeto?",["Roya","Gripe","Mildiu","Sigatoka"],0,"La roya (Hemileia vastatrix) daña las hojas."]],
+'Ciencia':[["¿Qué reacción da color y sabor al tostar?",["Maillard","Fotosíntesis","Hidrólisis","Oxidación lenta"],0,"Crea cientos de compuestos aromáticos."],["¿Qué gas libera el café recién tostado?",["CO₂","Oxígeno","Helio","Nitrógeno"],0,"Por eso se hace el bloom."],["Un tueste oscuro tiene…",["Más cafeína que uno claro","Casi la misma cafeína","Mucha más","Nada"],1,"El tueste casi no cambia la cafeína."],["¿Por qué importa el agua?",["Es ~98 % de la taza","Solo da temperatura","No importa","Solo limpia"],0,"Sus minerales influyen en la extracción y el sabor."]]};
+GL.push(["Arábica","Especie dominante, tetraploide, más dulce y ácida."],["Robusta","Coffea canephora: más cafeína, resistente y de cuerpo fuerte."],["Cafeína","Alcaloide que la planta usa como defensa."],["Maillard","Reacción entre azúcares y aminoácidos al tostar."],["Ácidos clorogénicos","Compuestos que se transforman al tostar y aportan acidez y amargor."],["Fermentación","Etapa del beneficio que desarrolla notas frutales o de vino."],["Terroir","Efecto de altura, suelo y clima en el sabor."],["Varietal","Variedad genética del cafeto: Bourbon, Caturra, Geisha."]);
+let gen=false;const sh2=a=>[...a].sort(()=>Math.random()-.5);
+async function openQ(k){
+ sec=k;qi=0;qs=0;qa=null;QZ=[];gen=true;render();
+ ST.qb=ST.qb||{};ST.sn=ST.sn||[];let fresh=[];
+ try{smp=smp||await claude.use('sample');if(smp){const old=[...QS[k],...(ST.qb[k]||[])].slice(-15).map(x=>x[0]).join(' | ');
+  const r=await smp([{role:'user',content:`Crea 5 preguntas de opción múltiple NUEVAS y variadas, de nivel básico a intermedio, sobre el tema "${k}" aplicado al café. No repitas estas: ${old}. Responde SOLO un JSON válido, sin texto extra: [{"q":"","o":["","","",""],"a":0,"e":"explicación de una frase"}] donde a es el índice (0 a 3) de la opción correcta. Usa solo datos verificables.`}],{cache:false});
+  const t=r.text,j=JSON.parse(t.slice(t.indexOf('['),t.lastIndexOf(']')+1));
+  fresh=j.filter(x=>x&&x.q&&Array.isArray(x.o)&&x.o.length===4&&x.a>=0&&x.a<4).map(x=>[String(x.q),x.o.map(String),+x.a,String(x.e||'')+' (creada por IA)']).slice(0,5)}}catch(e){fresh=[]}
+ if(sec!==k)return;
+ let pool;
+ if(fresh.length){ST.qb[k]=[...(ST.qb[k]||[]),...fresh].slice(-30);pool=fresh}
+ else{const all=[...QS[k],...(ST.qb[k]||[])];let un=all.filter(q=>!ST.sn.includes(hs(q[0])));if(un.length<Math.min(5,all.length)){ST.sn=ST.sn.filter(h=>!all.some(q=>hs(q[0])===h));un=all}pool=sh2(un).slice(0,5)}
+ pool.forEach(q=>ST.sn.push(hs(q[0])));ST.sn=ST.sn.slice(-300);
+ QZ=pool.map(q=>{const o=sh2(q[1].map((t,j)=>[t,j===q[2]]));return[q[0],o.map(x=>x[0]),o.findIndex(x=>x[1]),q[3]]});
+ gen=false;stSave();render()}
+function vQ(){if(gen)return`<button class="chip" onclick="sec=null;gen=false;render()">← Temas</button><h1>${sec}</h1><p class="mu">Preparando preguntas nuevas…</p><div class="dots"><i></i><i></i><i></i></div>`;let q;if(qi>=QZ.length)q=`<div class="card"><b>Resultado: ${qs} de ${QZ.length}</b><div class="btns"><button class="btn p" onclick="qrs()">Repetir</button><button class="btn" onclick="sec=null;render()">Otros temas</button></div></div>`;else{const x=QZ[qi];q=`<div class="card"><b>${qi+1}/${QZ.length}. ${x[0]}</b>${x[1].map((o,k)=>`<button class="opt ${qa!==null?(k===x[2]?'ok':k===qa?'no':''):''}" onclick="ans(${k})">${o}</button>`).join('')}${qa!==null&&x[3]?`<p class="mu">${x[3]}</p>`:''}${qa!==null?`<div class="btns"><button class="btn p" onclick="nxt()">Siguiente</button></div>`:''}</div>`}return`<button class="chip" onclick="sec=null;render()">← Temas</button><h1>${sec}</h1>${q}`}
+function vA(){if(sec)return vQ();return`<h1>Aprender</h1><p class="mu">Elige un tema: cada ronda trae preguntas nuevas. Tu mejor puntaje se guarda.</p><div class="pb"><i style="width:${Object.keys(ST.sc).length/6*100}%"></i></div><p class="mu">${Object.keys(ST.sc).length} de 6 temas practicados</p><div class="grid">${Object.keys(QS).map(k=>`<button class="mc" onclick="openQ('${k}')"><div class="mi">${ic(QI[k])}</div><b>${k}</b><span>${ST.sc[k]?'Mejor '+ST.sc[k].b+'/'+ST.sc[k].t:QS[k].length+(ST.qb&&ST.qb[k]?ST.qb[k].length:0)+' preguntas'}</span></button>`).join('')}</div><h2>Glosario</h2>${GL.map(g=>`<div class="card"><b>${g[0]}</b><div class="mu">${g[1]}</div></div>`).join('')}`}
+const SGP=[["Mejorar mi V60","Mi V60 me sale amargo, ¿cómo lo mejoro paso a paso?",P.drip],["Genética del café","Explícame la genética del café: arábica, robusta y sus variedades.",P.bean],["La extracción","Explícame la extracción como ciencia, con TDS y porcentaje.",P.glass],["Biología del cafeto","¿Cómo crece la planta de café y qué es la cereza?",leaf],["Historia del café","Cuéntame la historia del café en pocos pasos.",P.book],["Ratios clave","¿Qué ratio uso en cada método y por qué?",P.moka],["Química del tueste","¿Qué pasa químicamente al tostar el café?",P.spark],["El agua perfecta","¿Qué agua es mejor para preparar café y por qué?",P.glass],["Espresso desde cero","Enséñame a calibrar un espresso desde cero.",P.esp],["Aprender a catar","Enséñame a catar café como un profesional.",P.cap],["Cold brew","¿Cómo hago un buen cold brew y por qué funciona?",P.glass],["Variedades famosas","¿Qué hace especial al Geisha y a otras variedades?",P.bean]];
+const sug=[...SGP].sort(()=>Math.random()-.5).slice(0,4);
+const GM=["¿Qué vamos a preparar hoy?","Tu café merece buena ciencia.","Hoy es buen día para extraer algo rico.","¿Dudas de molienda, origen o sabor?","Pregúntame lo que quieras de café.","Del grano a la taza, te acompaño."];
+const gm=GM[Math.floor(Math.random()*GM.length)];
+function vC(){const IN=`<div class="row" style="align-items:center;margin-top:12px"><input id="ci" maxlength="400" placeholder="Pregunta sobre café, ciencia, genética…" onkeydown="if(event.key==='Enter')ask()"><button class="btn p" style="flex:none" onclick="ask()">Enviar</button></div>${smp===false?'<p class="mu">Modo sin conexión: respondo con la enciclopedia de EUZOÉ.</p>':''}`;
+ if(!ch.length){const h=new Date().getHours(),sa=h<12?'Buenos días':h<19?'Buenas tardes':'Buenas noches';return`<div class="hero"><div><h1 class="tw">${sa}${myName?', '+esc(myName):''}</h1><p class="mu" style="margin:6px 0 0">${gm}</p></div><div class="cu">${cupS('g','hf')}</div><span class="bean" style="left:46%;top:14px">${ic(P.bean)}</span></div>${TIPS()}${HIST()}<h2>Prueba con…</h2><div class="grid">${sug.map((s,k)=>`<button class="mc" onclick="ask(sug[${k}][1])"><div class="mi">${ic(s[2])}</div><b>${s[0]}</b></button>`).join('')}</div>${IN}`}
+ return`<button class="chip" onclick="ch=[];cid=null;render()">Nueva charla</button><h1>Barista IA</h1><div id="cl">${ch.map(m=>`<div class="card" style="${m.role==='user'?'margin-left:32px':'margin-right:32px'}">${esc(m.content).replace(/\n/g,'<br>')}</div>`).join('')}${busy?'<div class="dots"><i></i><i></i><i></i></div>':''}</div>${IN}`}
+async function ask(t){const i=$('#ci'),q=(t||(i?i.value:'')).trim();if(!q||busy||Date.now()-(window._la||0)<1200)return;window._la=Date.now();try{smp=smp||await claude.use('sample')}catch(e){smp=null}if(!smp){smp=false;ch.push({role:'user',content:q});ch.push({role:'assistant',content:offAns(q)});hSave();render();return}ch.push({role:'user',content:q});busy=true;render();try{const r=await smp([{role:'user',content:SYS},{role:'assistant',content:'Entendido.'},...ch.slice(-7).map(m=>({role:m.role,content:m.content.slice(0,700)}))],{cache:false});ch.push({role:'assistant',content:r.text})}catch(e){ch.push({role:'assistant',content:offAns(q)})}busy=false;hSave();render();if(tab==='c')window.scrollTo({top:document.body.scrollHeight,behavior:'smooth'})}
+function NAVT(){document.body.classList.toggle('op')}
+function go(t){tab=t;if(innerWidth<760)document.body.classList.remove('op');const v=$('#v');v.style.animation='none';render();void v.offsetWidth;v.style.animation='';window.scrollTo(0,0)}
+let ST={sc:{},fav:[],hist:[]},cid=null;
+try{ST=Object.assign(ST,JSON.parse(localStorage.getItem('bs')||'{}'))}catch(e){}
+function stSave(){try{localStorage.setItem('bs',JSON.stringify(ST))}catch(e){}if(db&&uid)db.doc('data/users/'+uid+'/profile').set(ST).catch(()=>{})}
+function rb2(){const t=document.activeElement&&document.activeElement.tagName;if(!/INPUT|TEXTAREA|SELECT/.test(t)&&!busy)render()}
+function toast(m){const o=$('#ts');if(o)o.remove();const d=document.createElement('div');d.id='ts';d.textContent=m;document.body.appendChild(d);setTimeout(()=>d.remove(),2300)}
+function FAV(id){const i=ST.fav.indexOf(id);if(i>=0)ST.fav.splice(i,1);else ST.fav.push(id);stSave();toast(i>=0?'Quitado de favoritos':'Agregado a favoritos');render()}
+function hSave(){if(!ch.length)return;cid=cid||Date.now();const i=ST.hist.findIndex(h=>h.id===cid),o={id:cid,t:ch[0].content.slice(0,60),m:ch.slice(-20)};if(i>=0)ST.hist[i]=o;else ST.hist.unshift(o);ST.hist=ST.hist.slice(0,12);stSave()}
+function OH(i){ch=ST.hist[i].m.slice();cid=ST.hist[i].id;render()}
+function HIST(){return ST.hist.length?'<h2>Tus charlas</h2>'+ST.hist.slice(0,3).map((h,i)=>`<button class="opt" onclick="OH(${i})">${esc(h.t)}</button>`).join(''):''}
+function TIPS(){return ST.seen?'':`<div class="card"><b>Cómo usar la app</b><ul class="fx"><li>Pregúntale a Barista IA lo que quieras.</li><li>En el menú ☰ elige Métodos y sigue el timer.</li><li>Guarda tus catas en la Bitácora y practica en Aprender.</li></ul><div class="btns"><button class="btn" onclick="SEEN()">Entendido</button></div></div>`}
+function SEEN(){ST.seen=1;stSave();render()}
+function nxt(){qi++;qa=null;if(qi>=QZ.length){const o=ST.sc[sec]||{b:0,n:0};ST.sc[sec]={b:Math.max(o.b,qs),n:o.n+1,t:QZ.length};stSave();toast('Progreso guardado')}render()}
+P.seal='<path d="M32 5l7 6 9-1 3 9 8 5-3 9 3 9-8 5-3 9-9-1-7 6-7-6-9 1-3-9-8-5 3-9-3-9 8-5 3-9 9 1z"/><path d="M23 33l7 7 12-14"/>';NI.u=P.seal;
+const LV=[[0,'Semilla'],[30,'Brote'],[80,'Cereza'],[160,'Grano'],[300,'Tueste'],[500,'Maestro']];
+const RETOS=["Prepara el mismo café con dos moliendas distintas y anota la diferencia.","Haz una cata a ciegas: que alguien te sirva 2 cafés sin decirte cuál es cuál.","Cambia solo la temperatura del agua 3 °C y compara el sabor.","Prueba un método que nunca hayas usado.","Prepara un cold brew y déjalo reposar toda una noche.","Describe tu café con 5 sabores usando los chips de la bitácora.","Pesa todo con exactitud durante la semana: café y agua.","Invita a alguien a probar tu mejor receta."];
+const hs=s=>{let h=7;for(const c of String(s))h=(h*31+c.charCodeAt(0))>>>0;return h};
+function xp(){return L().length*10+(ST.br||0)*5+Object.values(ST.sc).reduce((s,o)=>s+(o.n||0)*15,0)+ST.fav.length*2+ST.hist.length*3+Object.keys(ST.rc||{}).length*20}
+function huella(){const a=L(),ax=[['Aroma','sa'],['Acidez','s2'],['Cuerpo','sb'],['Dulzor','sd'],['Postgusto','sf']],n=5;
+ const av=ax.map(x=>a.length?a.reduce((s,e)=>s+(+e[x[1]]||5),0)/a.length:5);
+ const col=`hsl(${hs(uid||(a[0]&&a[0].t)||'euzoe')%360} 55% 48%)`;
+ const pt=(r,k)=>{const an=-Math.PI/2+k*2*Math.PI/n;return[100+r*Math.cos(an),100+r*Math.sin(an)]};
+ const Q=av.map((v,k)=>pt(14+v/10*66,k));let d='';
+ for(let i=0;i<n;i++){const p0=Q[(i+n-1)%n],p1=Q[i],p2=Q[(i+1)%n],p3=Q[(i+2)%n];if(!i)d+=`M${p1[0]},${p1[1]}`;d+=`C${p1[0]+(p2[0]-p0[0])/6},${p1[1]+(p2[1]-p0[1])/6} ${p2[0]-(p3[0]-p1[0])/6},${p2[1]-(p3[1]-p1[1])/6} ${p2[0]},${p2[1]}`}
+ const dots=a.slice(0,40).map(e=>{const an=(hs(e.t||e.d)%360)*Math.PI/180,r=18+(+e.sp||5)/10*70;return`<circle cx="${100+r*Math.cos(an)}" cy="${100+r*Math.sin(an)}" r="2.4" fill="${col}"/>`}).join('');
+ const rings=[28,50,72,92].map(r=>`<circle cx="100" cy="100" r="${r}" fill="none" stroke="var(--bd)"/>`).join('');
+ const lb=ax.map((x,k)=>{const q=pt(100,k);return`<text x="${q[0]}" y="${q[1]+3}" font-size="9" text-anchor="middle" fill="var(--mu)">${x[0]}</text>`}).join('');
+ return`<svg viewBox="0 0 200 200" style="width:100%;max-width:320px;display:block;margin:0 auto;overflow:visible">${rings}<path class="hu" d="${d}Z" fill="${col}" fill-opacity=".22" stroke="${col}" stroke-width="2.4"/>${dots}${lb}</svg>`}
+function RC(w){ST.rc=ST.rc||{};ST.rc[w]=1;stSave();toast('+20 XP · Reto completado');render()}
+function vU(){const a=L(),x=xp();let i=0;LV.forEach((l,k)=>{if(x>=l[0])i=k});const nx=LV[i+1],pc=nx?(x-LV[i][0])/(nx[0]-LV[i][0])*100:100;
+ const orig=new Set(a.map(e=>(e.o||'').split(',')[0].trim().toLowerCase()).filter(Boolean)),ns=Object.keys(ST.sc).length,br=ST.br||0;
+ const BG=[['Primer sorbo','Guarda tu primera cata',a.length>=1,P.cup],['Constancia','5 catas guardadas',a.length>=5,P.book],['Paladar fino','10 catas guardadas',a.length>=10,P.spark],['Explorador','3 orígenes distintos',orig.size>=3,P.bean],['Cronometrado','Termina una preparación',br>=1,P.drip],['Ritual','10 preparaciones',br>=10,P.moka],['Mente curiosa','Practica 3 temas',ns>=3,P.cap],['Erudito','Practica los 6 temas',ns>=6,P.seal],['Conversador','3 charlas con la IA',ST.hist.length>=3,P.spark],['Corazón cafetero','3 favoritos',ST.fav.length>=3,P.glass]];
+ const wk=Math.floor(Date.now()/6048e5),dn=(ST.rc||{})[wk];
+ return`<h1>Mi camino</h1><p class="mu">Tu progreso y tu huella personal en EUZOÉ.</p>
+ <div class="card lvl"><div class="sl rot">${ic(P.seal)}</div><div style="flex:1"><div class="mu" style="margin:0">Nivel ${i+1} de ${LV.length}</div><h2 style="margin:0">${LV[i][1]}</h2><div class="pb" style="margin:8px 0 4px"><i style="width:${pc}%"></i></div><div class="mu" style="margin:0;font-size:13px">${x} XP${nx?' · faltan '+(nx[0]-x)+' para '+nx[1]:' · nivel máximo'}</div></div></div>
+ <div class="card"><b>Tu huella EUZOÉ</b><p class="mu">Tu perfil de sabor, formado con tus catas. Cada punto es una preparación y su color es solo tuyo.</p>${huella()}${a.length?'':'<p class="mu" style="text-align:center">Guarda tu primera cata en la Bitácora para formarla.</p>'}</div>
+ <div class="card"><b>Reto de la semana</b><p>${RETOS[wk%RETOS.length]}</p>${dn?'<div class="mu">¡Completado! +20 XP</div>':`<div class="btns" style="justify-content:flex-start"><button class="btn p" onclick="RC(${wk})">Lo hice</button></div>`}</div>
+ <h2>Insignias · ${BG.filter(b=>b[2]).length}/${BG.length}</h2><div class="grid">${BG.map(b=>`<div class="bd ${b[2]?'on':''}"><div class="bi">${ic(b[3])}</div><b>${b[0]}</b><span>${b[1]}</span></div>`).join('')}</div>
+ <p class="mu" style="margin-top:16px">Ganas XP guardando catas, terminando preparaciones, practicando temas, charlando con la IA y cumpliendo retos.</p>`}
+NI.e=P.book;
+const KB0=[
+[`Historia`,`Origen del café`,`Coffea arabica es nativa de los bosques de altura del suroeste de Etiopía. La leyenda del pastor Kaldi es popular, pero no está documentada.`,`kaldi leyenda`],
+[`Historia`,`Yemen y Moca`,`Desde el siglo XV el café se cultivó en Yemen y se exportó por el puerto de Moca, de donde viene el nombre mocha.`],
+[`Historia`,`Primeras cafeterías`,`Las qahveh khaneh del mundo árabe y otomano (siglo XVI) fueron centros de conversación y música. El café llegó a Europa en el siglo XVII.`],
+[`Historia`,`Expansión por el mundo`,`Los holandeses llevaron plantas a Java en el siglo XVII y los franceses a las Antillas en el XVIII. Desde allí el café llegó a Brasil y Centroamérica.`],
+[`Historia`,`Café en Colombia`,`En 1927 se fundó la Federación Nacional de Cafeteros. En 2011 el Paisaje Cultural Cafetero fue declarado Patrimonio de la Humanidad por la UNESCO.`],
+[`Historia`,`Espresso en Italia`,`Angelo Moriondo patentó una máquina de espresso en 1884. Achille Gaggia patentó en 1938 la palanca que dio la crema moderna.`],
+[`Historia`,`Las tres olas del café`,`Primera ola: consumo masivo. Segunda: cafeterías de marca y espresso. Tercera: café de especialidad, con foco en el origen y el productor.`],
+[`Variedades`,`Arábica y robusta`,`El arábica es tetraploide, más dulce y ácido, con cerca de 1,2 % de cafeína. La robusta (C. canephora) es más resistente, de cuerpo fuerte y cerca de 2,2 % de cafeína.`],
+[`Variedades`,`Origen genético del arábica`,`Surgió de un cruce natural entre C. canephora y C. eugenioides. Su diversidad genética es baja, por eso es vulnerable a plagas.`,`genética adn cromosomas`],
+[`Variedades`,`Typica y Bourbon`,`Son las dos ramas históricas del arábica cultivado. Bourbon suele ser más dulce y productivo; Typica destaca por su limpieza y acidez.`],
+[`Variedades`,`Caturra y Catuaí`,`Caturra es una mutación enana de Bourbon surgida en Brasil. Catuaí viene del cruce Mundo Novo por Caturra. Ambas son compactas y productivas.`],
+[`Variedades`,`Geisha`,`Originaria de Gesha, en Etiopía. Se hizo famosa desde Panamá en 2004 por su perfil floral y de té. Es muy cotizada y de bajo rendimiento.`,`gesha`],
+[`Variedades`,`Castillo y Variedad Colombia`,`Fueron desarrolladas por Cenicafé y son resistentes a la roya. Descienden del Híbrido de Timor.`],
+[`Variedades`,`Híbrido de Timor`,`Cruce natural de arábica con robusta hallado en Timor hacia 1927. Aporta resistencia a la roya a Catimor y Sarchimor.`],
+[`Variedades`,`SL28, SL34 y Pacamara`,`SL28 y SL34 se seleccionaron en Kenia en los años 30 y destacan por su acidez brillante. Pacamara (Pacas por Maragogipe) nació en El Salvador y da granos grandes.`],
+[`Variedades`,`Liberica y excelsa`,`Son especies minoritarias de granos grandes y sabor ahumado y frutal. Se cultivan sobre todo en Filipinas y Malasia.`],
+[`Orígenes`,`Etiopía`,`Cuna del café. Perfiles florales, cítricos y de té. Regiones: Yirgacheffe, Sidamo, Guji y Harrar.`],
+[`Orígenes`,`Kenia`,`Acidez brillante con notas a grosella negra. Usa SL28 y SL34 y proceso lavado.`],
+[`Orígenes`,`Colombia`,`Café de montaña, equilibrado y dulce, con notas a caramelo y frutas. Regiones: Huila, Nariño, Cauca, Antioquia y Eje Cafetero.`],
+[`Orígenes`,`Brasil`,`Mayor productor del mundo. Predomina el proceso natural, con notas a chocolate y nuez y cuerpo suave.`],
+[`Orígenes`,`Centroamérica`,`Guatemala, Costa Rica, Honduras, El Salvador y Panamá: acidez limpia y dulzor, con frutas, chocolate y caña según la altura.`],
+[`Procesos`,`Proceso lavado`,`Se retira la pulpa y se fermenta y lava el grano. Da una taza limpia, de acidez clara y cuerpo ligero.`,`beneficio`],
+[`Procesos`,`Proceso natural`,`El fruto se seca entero. Da dulzor, cuerpo y notas a fruta madura o fermento, y exige control para evitar defectos.`],
+[`Procesos`,`Proceso honey`,`Se retira la cáscara pero se deja parte del mucílago al secar. Queda entre lavado y natural: dulce y con cuerpo.`,`miel mucilago`],
+[`Procesos`,`Fermentaciones controladas`,`La fermentación anaeróbica o con levaduras seleccionadas crea perfiles muy aromáticos. Es tendencia en especialidad y aún genera debate.`],
+[`Procesos`,`Secado`,`El grano seco ronda el 10 a 12 % de humedad. Un buen secado evita moho y conserva el sabor.`],
+[`Tueste`,`Niveles de tueste`,`Claro: más acidez y notas florales o frutales. Medio: equilibrio y dulzor. Oscuro: amargor, cuerpo y notas a cacao o ahumado.`,`tostado roast`],
+[`Tueste`,`Primer y segundo crack`,`El primer crack ocurre alrededor de 196 °C y marca el inicio de un tueste bebible. El segundo, cerca de 224 °C, anuncia un tueste oscuro.`],
+[`Tueste`,`Reposo después del tueste`,`El café recién tostado libera CO₂. Como guía general, filtrado se disfruta tras 5 a 10 días y espresso tras 7 a 14.`,`desgasificación frescura`],
+[`Tueste`,`Almacenamiento`,`Guarda el café en bolsa cerrada, lejos de luz, calor y humedad. No lo guardes en la nevera: absorbe olores y humedad.`],
+[`Extracción`,`Qué es extraer`,`Es disolver compuestos del café en agua. Primero salen ácidos y azúcares y al final los amargos. Entre 18 y 22 % suele equilibrar.`,`extracción`],
+[`Extracción`,`Variables de la extracción`,`Molienda, temperatura, tiempo, agitación, ratio y calidad del agua. Cambia una a la vez para saber qué mejoró.`],
+[`Extracción`,`TDS y concentración`,`El TDS mide los sólidos disueltos. En filtrado ronda 1,15 a 1,45 % y en espresso 8 a 12 %.`],
+[`Extracción`,`Canalización`,`Es cuando el agua abre caminos y extrae de forma desigual: sale amargo y ácido a la vez. Se previene con molienda uniforme y vertido suave.`],
+[`Extracción`,`Compuestos del sabor`,`Clorogénicos, cafeína, trigonelina, azúcares y cientos de aromáticos. Con el tueste, los clorogénicos se transforman en compuestos amargos.`,`química`],
+[`Extracción`,`Maillard y caramelización`,`Durante el tueste, la reacción de Maillard (azúcares y aminoácidos) y la caramelización crean color, aroma y sabor.`],
+[`Extracción`,`Cafeína`,`Alcaloide que la planta usa como defensa. El tueste casi no cambia su cantidad y la robusta tiene más que el arábica.`],
+[`Agua`,`Agua para café`,`Es cerca del 98 % de la taza. Muy blanda extrae poco; muy dura da sabor plano o calcáreo. Evita agua destilada o muy mineralizada.`,`minerales dureza`],
+[`Agua`,`Temperatura del agua`,`En filtrado ronda 90 a 96 °C. Más caliente extrae más y más fría extrae menos. El cold brew lo compensa con horas de contacto.`],
+[`Equipo`,`Molino de rebabas y de aspas`,`Los molinos de rebabas dan partículas más uniformes que los de aspas, y por eso tazas más consistentes.`,`molino grinder`],
+[`Equipo`,`Báscula`,`Pesar café y agua da repetibilidad. Una báscula de 0,1 g con temporizador ayuda mucho.`,`balanza timemore`],
+[`Equipo`,`Filtros`,`Los de papel retienen aceites y dan taza limpia. Los metálicos dejan pasar aceites y sedimento, con más cuerpo.`],
+[`Equipo`,`Hervidor de cuello de cisne`,`Permite controlar el caudal y el punto de vertido, clave en V60, Kalita y Chemex.`,`gooseneck`],
+[`Cata`,`Cómo catar (cupping)`,`El protocolo de la SCA usa 8,25 g de café por 150 ml de agua a unos 93 °C. Se huele en seco y húmedo, se rompe la costra a los 4 minutos y se prueba con cuchara.`,`catar cata`],
+[`Cata`,`Rueda de sabores`,`La rueda de sabores del café organiza los aromas en familias: frutal, floral, dulce, nueces y cacao, especias, tostado y verde.`],
+[`Cata`,`Acidez, cuerpo y dulzor`,`Acidez: brillo agradable. Cuerpo: peso en boca. Dulzor: sensación azucarada. Un buen café los equilibra.`],
+[`Cata`,`Puntaje SCA`,`En especialidad, un café puntuá 80 o más sobre 100 en la escala de la SCA.`],
+[`Biología`,`La planta del café`,`El cafeto es un arbusto del género Coffea (familia Rubiaceae). Da flores blancas aromáticas y frutos llamados cerezas, con dos semillas.`,`cereza flor`],
+[`Biología`,`Altura y sabor`,`A mayor altura, la maduración es más lenta y el grano más denso, con más acidez y complejidad. El arábica de especialidad suele crecer entre 1.200 y 2.000 m.`],
+[`Biología`,`Roya y broca`,`La roya (Hemileia vastatrix) y la broca (Hypothenemus hampei) son las amenazas más importantes del cafeto. El cambio climático las favorece.`,`plagas enfermedades`],
+[`Biología`,`Sombra`,`Cultivar bajo sombra protege el suelo y la biodiversidad, y suele madurar el fruto más despacio.`],
+[`Bebidas`,`Espresso`,`Se extrae a presión (cerca de 9 bar). Un punto de partida clásico es 18 g de café para 36 g de bebida en 25 a 30 segundos.`,`calibrar dial`],
+[`Bebidas`,`Latte, capuchino y flat white`,`Capuchino: espresso con leche y espuma en partes similares. Latte: más leche y poca espuma. Flat white: espresso doble con microespuma.`],
+[`Bebidas`,`Texturizar leche`,`Calienta hasta unos 60 a 65 °C; más allá pierde dulzor. Busca una microespuma brillante, sin burbujas grandes.`],
+[`Bebidas`,`Cold brew y café helado`,`El cold brew se extrae en frío durante horas; el café helado se prepara caliente y se enfría. El primero es más suave y menos ácido.`],
+[`Sostenibilidad`,`Comercio justo y directo`,`El comercio justo fija precios mínimos; el directo paga más al productor y busca trazabilidad. Pregunta por el origen y quién cultivó tu café.`],
+[`Sostenibilidad`,`Cambio climático`,`Se estima que la zona apta para arábica se reducirá en muchos lugares. Se investigan variedades resistentes y sistemas con sombra.`],
+[`Sostenibilidad`,`Residuos del café`,`La borra sirve como abono. La cáscara de la cereza puede usarse para la infusión llamada cascara.`],
+[`Consejos`,`Errores comunes`,`No pesar, moler con mucha anticipación, usar agua sin filtrar, café viejo y cambiar varias variables a la vez.`],
+[`Consejos`,`Rutina para mejorar`,`Pesa, cambia una variable por preparación, anota en la bitácora y compara con la anterior.`]];
+KB0.push(
+["Biología","Taxonomía del cafeto","El café pertenece a la familia Rubiaceae, género Coffea, con más de 120 especies descritas. Las dos de importancia comercial son C. arabica (cerca del 60 % de la producción mundial) y C. canephora o robusta (cerca del 40 %). El arábica es la única especie tetraploide del género (2n = 44) y se autopoliniza en gran parte; las demás son diploides (2n = 22) y de polinización cruzada.","especies familia rubiaceae clasificación"],
+["Biología","Anatomía de la planta","Es un arbusto de hojas opuestas, verdes y brillantes, con raíz pivotante y raíces absorbentes superficiales. Tiene ramas ortotrópicas (verticales, el tronco) y plagiotrópicas (laterales), y solo estas últimas dan flores. Sin poda puede superar los 4 m.","raíz hojas ramas"],
+["Biología","Floración y maduración","El arábica florece tras un periodo seco seguido de lluvia. Las flores son blancas, con aroma a jazmín, y duran de 2 a 3 días. El fruto tarda de 6 a 8 meses en madurar en arábica y de 9 a 11 en robusta, y pasa de verde a rojo o amarillo. Cerca del ecuador florece varias veces al año, lo que explica la cosecha principal y la mitaca.","flor cosecha mitaca ciclo"],
+["Biología","Estructura del fruto y del grano","La cereza tiene piel (exocarpio), mucílago dulce (mesocarpio), pergamino (endocarpio) y dos semillas planas, los granos, cubiertos por una película plateada. Cuando solo se forma una semilla redondeada se llama caracolillo o peaberry, entre el 5 y el 10 % de los frutos.","cereza semilla pergamino mucílago caracolillo peaberry"],
+["Biología","Luz y fotosíntesis","El cafeto evolucionó en el sotobosque y su fotosíntesis se satura con luz moderada. La sombra regula la temperatura y el estrés hídrico. A pleno sol produce más a corto plazo, pero se agota antes y exige más fertilización. La temperatura media ideal del arábica ronda los 18 a 22 °C.","sol sombra temperatura"],
+["Biología","Metabolismo y formación del sabor","Mientras madura, el grano acumula azúcares, ácidos orgánicos como el cítrico y el málico, lípidos y proteínas. Cuanto más lenta es la maduración (altura, frío), más tiempo hay para acumular precursores del sabor. Una cereza verde o sobremadura altera esa química y causa defectos.","química sabor precursores"],
+["Biología","La cafeína y su función","Se concentra en hojas jóvenes y semillas. Para la planta es una defensa: es tóxica para muchos insectos y puede frenar la germinación de plantas vecinas. En las personas bloquea los receptores de adenosina, y por eso reduce la sensación de sueño.","adenosina sueño alcaloide"],
+["Biología","Microbiología de la fermentación","En el beneficio, levaduras y bacterias lácticas degradan el mucílago y producen ácidos, alcoholes y ésteres que cambian el aroma. Controlar el tiempo, la temperatura y el pH evita sabores a vinagre o a fermento excesivo.","levaduras bacterias ph beneficio"],
+["Genética","Cromosomas y poliploidía","El arábica es alotetraploide (2n = 4x = 44): combina un subgenoma de C. canephora y otro de C. eugenioides. Tiene alrededor de 1.200 millones de pares de bases. Al tener cuatro juegos de cromosomas, el mejoramiento es más lento que en especies diploides.","adn genoma tetraploide diploide"],
+["Genética","Base genética estrecha","El arábica nació hace unos 600.000 años de un único evento de hibridación. Las variedades comerciales descienden de muy pocas plantas, sobre todo Typica y Bourbon. Esa baja diversidad lo hace vulnerable a enfermedades y al clima.","diversidad hibridación vulnerable"],
+["Genética","Autopolinización y líneas puras","Como el arábica es mayormente autógamo, sus variedades se mantienen estables por semilla y se llaman líneas. La robusta, en cambio, se poliniza de forma cruzada, es muy variable y se propaga por clones.","autógamo clones semilla"],
+["Genética","Mejoramiento genético","Se cruzan variedades para combinar productividad, calidad y resistencia, y se selecciona durante muchas generaciones (de 10 a 20 años). Los marcadores moleculares aceleran la selección. Los híbridos F1, como Centroamericano y Starmaya, combinan vigor y calidad y se propagan por semilla o por embriogénesis somática.","cruce f1 híbrido selección marcadores"],
+["Genética","Resistencia a roya y nematodos","La resistencia a la roya suele venir del Híbrido de Timor, mediante genes SH. Una resistencia puede perderse si el hongo evoluciona, por eso se combinan varias fuentes. Variedades como Castillo buscan resistencia múltiple y buen perfil en taza.","roya timor resistencia"],
+["Genética","Mutaciones y variedades naturales","Las mutaciones espontáneas dieron Caturra (enana), Pacas, Villa Sarchí y Maragogipe (granos grandes). Un solo gen puede cambiar el porte o el tamaño. Muchas variedades son selecciones naturales, no inventos de laboratorio.","caturra pacas maragogipe enano"],
+["Genética","Genética y sabor","El sabor depende de la genética, del ambiente y del proceso. La misma variedad cambia según la altura, el suelo y el beneficio. Por eso variedad y terroir se evalúan juntos: ningún gen asegura por sí solo una buena taza.","terroir variedad"],
+["Agronomía","Clima y altitud","El arábica prospera entre 1.200 y 2.000 m en zonas ecuatoriales, con temperaturas medias de 18 a 22 °C y de 1.500 a 2.500 mm de lluvia al año. Por encima de 30 °C o con heladas sufre. La robusta tolera más calor y crece desde el nivel del mar hasta unos 800 m.","lluvia temperatura altura"],
+["Agronomía","Suelos","Prefiere suelos profundos, bien drenados y ricos en materia orgánica, con pH de 5 a 6. Los suelos volcánicos son muy valorados por su fertilidad. El encharcamiento pudre las raíces.","ph tierra drenaje volcánico"],
+["Agronomía","Siembra y renovación","Se siembra en vivero (almácigo) y se trasplanta a los 6 a 8 meses. La primera cosecha llega a los 2 o 3 años y la producción es máxima entre los 4 y los 8. Cuando la productividad baja, el lote se renueva por zoca (poda drástica) o con siembra nueva.","almácigo vivero zoca"],
+["Agronomía","Densidad y poda","La densidad típica va de 4.000 a 10.000 plantas por hectárea según la variedad y el manejo. Podar controla la altura, deja entrar luz y renueva las ramas productivas. Las variedades enanas permiten mayor densidad.","poda hectárea"],
+["Agronomía","Fertilización","Los nutrientes clave son nitrógeno, fósforo, potasio, calcio, magnesio y boro. El nitrógeno impulsa el crecimiento y el potasio el llenado del grano. Se fertiliza según análisis de suelo y foliar, en épocas de lluvia, y se complementa con abonos orgánicos.","abono nutrientes nitrógeno potasio"],
+["Agronomía","Sombra y agroforestería","Árboles como el guamo o el plátano dan sombra, fijan nitrógeno y albergan fauna. Reducen el calor, pero demasiada sombra baja la producción y favorece enfermedades. Un 30 a 50 % de sombra suele ser un equilibrio.","guamo biodiversidad sistema"],
+["Agronomía","Roya del cafeto","La causa el hongo Hemileia vastatrix. Aparece como manchas amarillas o anaranjadas en el envés de la hoja y provoca caída de hojas y menor cosecha. Se propaga con lluvia y viento y avanza con temperaturas templadas y humedad. Se maneja con variedades resistentes, sombra regulada, nutrición y fungicidas cuando es necesario.","hongo hemileia hojas enfermedad"],
+["Agronomía","Broca del café","El insecto Hypothenemus hampei perfora la cereza y se reproduce dentro del grano, lo que baja el peso y la calidad. Se controla cosechando todo el fruto maduro, recogiendo los granos caídos y con trampas, el hongo Beauveria bassiana y buenas prácticas.","plaga insecto beauveria"],
+["Agronomía","Cosecha","En especialidad se recoge a mano solo la cereza madura, en varias pasadas. La cosecha mecánica o por barrido mezcla frutos verdes y sobremaduros y baja la calidad. Flotar el fruto en agua ayuda a retirar los defectuosos.","recolección cerezas maduras"],
+["Agronomía","Beneficio húmedo paso a paso","Despulpado, fermentación (de 12 a 36 horas según el clima), lavado y secado hasta cerca del 10 a 12 % de humedad. El secado puede hacerse en patio, en camas africanas o en secadoras mecánicas; un secado lento y ventilado da mejor calidad.","despulpado lavado secado camas africanas"],
+["Agronomía","Trilla y clasificación","El café pergamino reposa y luego se trilla para retirar el pergamino y obtener café verde. Se clasifica por tamaño (zaranda), densidad y defectos. Bien almacenado, el café verde conserva sus propiedades cerca de un año.","trilla verde zaranda defectos"],
+["Agronomía","Cambio climático y cultivo","El calentamiento sube la altura mínima apta, adelanta la floración y favorece plagas como la broca y la roya. Las respuestas incluyen variedades resistentes, sombra, riego y cultivar a mayor altura donde sea posible.","clima adaptación calentamiento"],
+["Física","Transferencia de calor al preparar","El agua caliente transfiere energía al café por conducción y convección. La temperatura del lecho cae por el calor que absorben el café y el recipiente. Precalentar el dripper y la taza reduce esa pérdida y vuelve la extracción más estable.","calor conducción convección precalentar"],
+["Física","Solubilidad y temperatura","Casi todos los compuestos se disuelven más rápido con más temperatura, pero no todos al mismo ritmo. El agua más caliente tiende a extraer más amargos y la más fría deja más acidez, por eso la temperatura se ajusta según el tueste: más baja para tuestes oscuros.","disolución temperatura"],
+["Física","Difusión y tamaño de partícula","El agua penetra el grano molido y los solutos salen por difusión. Una partícula pequeña tiene más área de contacto y menos distancia que recorrer, por eso una molienda fina extrae más rápido. Los finos se sobreextraen y las partículas muy grandes se subextraen.","molienda área superficie"],
+["Física","Distribución de partículas","Un molino no produce un solo tamaño, sino una distribución con finos y bolos. Los molinos buenos la hacen más estrecha. Los finos aumentan el amargor y pueden tapar el filtro y frenar el flujo.","finos bolos uniformidad"],
+["Física","Flujo y permeabilidad del lecho","El agua atraviesa el lecho según su permeabilidad: moler más fino aumenta la resistencia y el tiempo de contacto. En espresso, el agua pasa por una puck muy compacta; si hay canalización, toma el camino fácil y la extracción es desigual.","puck resistencia caudal"],
+["Física","Presión en el espresso","La máquina aplica cerca de 9 bar. Esa presión vence la resistencia de la puck y emulsiona aceites y gas, lo que forma la crema. Lo que mejora la taza no es más presión, sino el equilibrio entre molienda, dosis y tiempo.","bar presión crema"],
+["Física","CO₂ y bloom","El café recién tostado guarda CO₂ en su estructura porosa. Al mojarlo, el gas escapa y forma burbujas que repelen el agua. El bloom da de 30 a 45 segundos para liberarlo y evita una extracción despareja. Cuanto más fresco el café, más burbujea.","gas burbujas bloom"],
+["Física","Transferencia de calor en el tueste","El tueste mueve calor por conducción (tambor), convección (aire) y radiación. La rapidez con que sube la temperatura (rampa) y el tiempo tras el primer crack cambian la acidez y el dulzor. Un tueste muy rápido puede quedar crudo por dentro y uno muy lento, plano.","rampa tostado calor"],
+["Física","Densidad y humedad del grano","La densidad del grano verde, mayor en altura, indica qué tan bien aguanta el calor al tostar. La humedad (10 a 12 %) y la actividad de agua definen su estabilidad y cuánto tarda en envejecer.","densidad humedad café verde"],
+["Física","Agua: dureza y alcalinidad","La dureza (calcio y magnesio) ayuda a extraer compuestos; la alcalinidad (bicarbonatos) amortigua la acidez. La SCA recomienda cerca de 150 mg/L de sólidos disueltos, alcalinidad cercana a 40 mg/L y pH de 6,5 a 7,5.","minerales ppm ph"],
+["Física","Enfriamiento y percepción","La taza pierde calor por evaporación, convección y conducción. A 60 o 70 °C domina el amargor; a unos 40 °C se perciben mejor dulzor y acidez. Por eso los catadores prueban el café mientras se enfría.","temperatura cata enfriar"],
+["Química","Ácidos del café","El cítrico y el málico dan brillo frutal. El clorogénico se degrada en quínico y cafeico y aporta astringencia y amargor. El acético y el láctico aparecen por fermentación. La acidez percibida depende de los ácidos y también de cuán dulce es la taza.","acidez cítrico málico clorogénico"],
+["Química","Compuestos aromáticos","Se han identificado más de 800 compuestos volátiles. Los furanos dan caramelo, las pirazinas nuez y tierra, los aldehídos fruta y flor, y los fenoles notas ahumadas. Casi todo el sabor se percibe por vía retronasal: con la nariz tapada, el café sabe plano.","aroma volátiles pirazinas furanos retronasal"]);
+function KB(){if(KB._c)return KB._c;const a=[...KB0];M.forEach(m=>a.push(['Métodos',m.n,`Ratio 1:${m.r}, molienda ${m.g}, agua ${m.t}. Pasos: `+m.s.map(s=>s[0]).join('; ')+'.'+(m.k?' '+m.k:''),m.c+' receta preparar']));DG.forEach(d=>a.push(['Diagnóstico','Café '+d[0].toLowerCase(),d[1]+' '+d[2].join('. ')+'.','sabor corregir arreglar mejorar']));GL.forEach(g=>a.push(['Glosario',g[0],g[1],'']));KB._c=a;return a}
+const nz=s=>String(s).toLowerCase().normalize('NFD').replace(/\p{M}/gu,'');
+const STOP=['que','como','para','por','con','una','los','las','del','mas','cual','cuales','donde','porque','cuando','sobre','hacer','puedo','quiero','dime','explicame','cafe','hay','son','mis','mejor'];
+function srch(q,n){const t=nz(q).split(/[^a-z0-9]+/).filter(w=>w.length>2&&!STOP.includes(w));if(!t.length)return[];return KB().map(e=>{const ti=nz(e[1]),kw=nz(e[3]||''),tx=nz(e[2]);let s=0;t.forEach(w=>{if(ti.includes(w))s+=4;if(kw.includes(w))s+=3;if(tx.includes(w))s+=1});return[s,e]}).filter(x=>x[0]>0).sort((a,b)=>b[0]-a[0]).slice(0,n).map(x=>x[1])}
+function offAns(q){const r=srch(q,3);if(!r.length)return'No tengo eso en mi información sin conexión. Prueba con otra palabra (por ejemplo V60, tueste, geisha o extracción) o conéctate para usar la IA completa.';return'Sin conexión, esto encontré en EUZOÉ:\n\n'+r.map(e=>'• '+e[1]+' ('+e[0]+'): '+e[2]).join('\n\n')}
+let eqs='',ecat='Todas';
+const eL=()=>{const L=eqs?srch(eqs,30):KB();return ecat==='Todas'?L:L.filter(e=>e[0]===ecat)};
+function EL(){const L=eL();return L.length?L.map(e=>`<details class="card"><summary><b>${esc(e[1])}</b> <span class="mu">· ${esc(e[0])}</span></summary><p>${esc(e[2])}</p></details>`).join(''):'<p class="mu">Sin resultados. Prueba con otra palabra.</p>'}
+function EQ(v){eqs=v;$('#el').innerHTML=EL()}
+function vE(){const cats=['Todas',...new Set(KB().map(e=>e[0]))];return`<h1>Enciclopedia</h1><p class="mu">${KB().length} fichas que funcionan sin conexión.</p><input id="eqi" type="search" placeholder="Busca: geisha, tueste, TDS…" value="${esc(eqs)}" oninput="EQ(this.value)"><div class="chips">${cats.map(c=>`<button class="chip ${c===ecat?'on':''}" onclick="ecat='${c}';render()">${c}</button>`).join('')}</div><div id="el">${EL()}</div>`}
+if(innerWidth>=760)document.body.classList.add('op');
+addEventListener('keydown',e=>{if(e.key==='Escape')document.body.classList.remove('op')});
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&run){try{navigator.wakeLock&&navigator.wakeLock.request('screen').then(l=>wl=l).catch(()=>{})}catch(e){}tick()}});
+render();INIT();
+if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
+</script></body></html>
